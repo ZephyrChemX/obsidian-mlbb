@@ -46,7 +46,7 @@ Skrip ada di `.generator/` dan README-nya. Singkatnya:
 ```powershell
 $py = 'C:\Users\msali\source\repos\api-mobilelegends\.venv\Scripts\python.exe'
 & $py .\.generator\crawl.py --force
-& $py .\.generator\generate_vault.py --out 'C:\Users\msali\New folder\Abadi\Mobile Legends'
+& $py .\.generator\generate_vault.py --out 
 ```
 
 Perlu dicatat: skrip memakai path absolut ke mesin pembuat dan cache di `%TEMP%\opencode\mlbb-cache`; sesuaikan kalau dipakai di komputer lain.
