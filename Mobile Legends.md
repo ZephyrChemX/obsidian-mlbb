@@ -15,6 +15,7 @@ data_date: 2026-12-19
 ## Cara pakai
 
 - Buka catatan hero dari tabel di bawah, lalu contek **Build terbaik** dan **Emblem**.
+- Emblem bertanda `All` = emblem umum; di catatan hero yang bersangkutan ada saran emblem role yang lebih spesifik.
 - Demo rekomendasi sinergi/counter (offline): buka `Mobile Legends/apps/index.html` di browser.
 - Filter dengan tag: `#mlbb/role/mage`, `#mlbb/lane/roam`, `#mlbb/build/s`, `#mlbb/meta/a`.
 - `#mlbb/build/*` menilai build, `#mlbb/meta/*` menilai hero secara keseluruhan.

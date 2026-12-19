@@ -29,7 +29,7 @@ Tiap catatan hero berisi:
 
 - statistik WR/pick/ban + meta score,
 - **build lengkap 6 item** (3–4 item inti dari data + boots + saran editor),
-- emblem, talent dengan penanda kecocokan, dan battle spell,
+- emblem, talent dengan penanda kecocokan, dan battle spell; untuk emblem `All` ada catatan bahwa itu emblem umum plus saran emblem role yang lebih spesifik,
 - **tren WR 7 hari**, scaling skill, combo, sinergi, dan counter,
 - build alternatif serta build di lane lain.
 

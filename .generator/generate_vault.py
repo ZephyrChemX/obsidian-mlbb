@@ -107,6 +107,17 @@ ROLE_NEEDS = {
     "Support": ["Healing Effect", "Cooldown Reduction", "Max HP", "Movement Speed", "Mana"],
 }
 
+# Atribut emblem role yang paling sering muncul di data build. Dipakai untuk
+# menjelaskan "All" (emblem umum) dan memberi alternatif yang lebih spesifik.
+ROLE_EMBLEM_ATTRS = {
+    "Assassin": ["+14 Adaptive Penetration", "+10 Adaptive Attack", "+3% Movement Speed"],
+    "Fighter": ["+10% Spell Vamp", "+22 Adaptive Attack", "+6 Extra Physical Defense", "+6 Extra Magic Defense"],
+    "Mage": ["+30 Magic Power", "+5% Cooldown Reduction", "+8 Magic Penetration"],
+    "Marksman": ["+15% Extra Attack Speed", "+16 Adaptive Attack", "+5% Lifesteal"],
+    "Support": ["+12% Healing Effect", "+10% Cooldown Reduction", "+6% Movement Speed"],
+    "Tank": ["+500 Extra Max HP", "+10 Extra Physical Defense", "+10 Extra Magic Defense", "+4 HP Regen"],
+}
+
 # Boots are never part of the three items returned by the API, so every full
 # build starts by adding the pair that matches the lane and the hero's damage.
 BOOTS = {
@@ -742,7 +753,7 @@ def talent_fit(description: str, needs: list[str]) -> str:
     return "—"
 
 
-def render_emblem(view: dict, needs: list[str]) -> list[str]:
+def render_emblem(view: dict, needs: list[str], roles: list[str]) -> list[str]:
     emblem = view["emblem"]
     lines = [f"### 🔮 Emblem — {emblem['name']}", ""]
     if emblem["attributes"]:
@@ -756,6 +767,27 @@ def render_emblem(view: dict, needs: list[str]) -> list[str]:
             ]
         else:
             lines += ["", "**Cocok untuk hero:** atribut umum; tidak ada stat skill yang spesifik terpenuhi."]
+        if emblem["name"] == "All":
+            lines += [
+                "",
+                "> [!note] Arti emblem `All`",
+                "> `All` adalah **emblem umum (common)** yang bisa dipakai semua hero. Bonusnya generik "
+                "(HP/mana regen, Max HP, Adaptive Attack), bukan bonus khusus role. Data build memilihnya, "
+                "jadi tetap saya tampilkan — tapi emblem role biasanya lebih spesifik.",
+            ]
+            role = roles[0] if roles else "Mage"
+            attributes = ROLE_EMBLEM_ATTRS.get(role)
+            if attributes:
+                covered_alt = needs_in_text(" ".join(attributes), needs)
+                lines += [
+                    "",
+                    f"**Alternatif lebih spesifik — Emblem {role}:** {', '.join(attributes)}.",
+                ]
+                if covered_alt:
+                    lines.append(
+                        f"→ Mengisi {', '.join(covered_alt)} "
+                        f"({len(covered_alt)}/{len(needs)} kebutuhan stat skill hero)."
+                    )
     else:
         lines.append("- Data atribut emblem tidak tersedia.")
     lines.append("")
@@ -1030,7 +1062,7 @@ def render_hero(record: dict) -> str:
         full_lines, full_entries = render_full_build(record, best, primary)
         lines += [
             *full_lines,
-            *render_emblem(best, needs),
+            *render_emblem(best, needs, record["roles"]),
             "",
             "### 🔁 Alternatif situasional",
             "",
@@ -1186,6 +1218,7 @@ def render_index(records: list[dict]) -> str:
         "## Cara pakai",
         "",
         "- Buka catatan hero dari tabel di bawah, lalu contek **Build terbaik** dan **Emblem**.",
+        "- Emblem bertanda `All` = emblem umum; di catatan hero yang bersangkutan ada saran emblem role yang lebih spesifik.",
         "- Demo rekomendasi sinergi/counter (offline): buka `Mobile Legends/apps/index.html` di browser.",
         "- Filter dengan tag: `#mlbb/role/mage`, `#mlbb/lane/roam`, `#mlbb/build/s`, `#mlbb/meta/a`.",
         "- `#mlbb/build/*` menilai build, `#mlbb/meta/*` menilai hero secara keseluruhan.",

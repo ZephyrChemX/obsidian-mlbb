@@ -108,6 +108,12 @@ tags:
 
 **Cocok untuk hero:** atribut umum; tidak ada stat skill yang spesifik terpenuhi.
 
+> [!note] Arti emblem `All`
+> `All` adalah **emblem umum (common)** yang bisa dipakai semua hero. Bonusnya generik (HP/mana regen, Max HP, Adaptive Attack), bukan bonus khusus role. Data build memilihnya, jadi tetap saya tampilkan — tapi emblem role biasanya lebih spesifik.
+
+**Alternatif lebih spesifik — Emblem Mage:** +30 Magic Power, +5% Cooldown Reduction, +8 Magic Penetration.
+→ Mengisi Magic Power, Cooldown Reduction (2/4 kebutuhan stat skill hero).
+
 | Tier | Talent | Efek | Untuk hero ini |
 |------|--------|------|----------------|
 | 1 | **Inspire** | Gain 5% extra Cooldown Reduction. | ✅ Cooldown Reduction |

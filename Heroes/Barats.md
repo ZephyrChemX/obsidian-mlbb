@@ -110,6 +110,12 @@ tags:
 
 **Cocok untuk hero:** Max HP (1/4 kebutuhan stat skill-nya).
 
+> [!note] Arti emblem `All`
+> `All` adalah **emblem umum (common)** yang bisa dipakai semua hero. Bonusnya generik (HP/mana regen, Max HP, Adaptive Attack), bukan bonus khusus role. Data build memilihnya, jadi tetap saya tampilkan — tapi emblem role biasanya lebih spesifik.
+
+**Alternatif lebih spesifik — Emblem Tank:** +500 Extra Max HP, +10 Extra Physical Defense, +10 Extra Magic Defense, +4 HP Regen.
+→ Mengisi Defense, Max HP (2/4 kebutuhan stat skill hero).
+
 | Tier | Talent | Efek | Untuk hero ini |
 |------|--------|------|----------------|
 | 1 | **Thrill** | Gain 16 Adaptive Attack. | ✅ Physical Attack |
