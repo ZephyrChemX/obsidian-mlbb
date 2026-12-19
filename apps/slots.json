@@ -1,0 +1,28 @@
+{
+  "screen": {
+    "width": 1080,
+    "height": 2400,
+    "note": "Ukuran screenshot yang dipakai saat kalibrasi. Slot akan diskalakan otomatis kalau resolusi HP berbeda."
+  },
+  "match": {
+    "threshold": 0.62,
+    "stable_frames": 3,
+    "note": "threshold 0.55-0.70 biasanya aman. Naikkan kalau banyak deteksi salah, turunkan kalau hero sering tidak terdeteksi."
+  },
+  "slots": {
+    "team": [
+      {"x": 80, "y": 300, "w": 140, "h": 140},
+      {"x": 270, "y": 300, "w": 140, "h": 140},
+      {"x": 460, "y": 300, "w": 140, "h": 140},
+      {"x": 650, "y": 300, "w": 140, "h": 140},
+      {"x": 840, "y": 300, "w": 140, "h": 140}
+    ],
+    "enemy": [
+      {"x": 80, "y": 1750, "w": 140, "h": 140},
+      {"x": 270, "y": 1750, "w": 140, "h": 140},
+      {"x": 460, "y": 1750, "w": 140, "h": 140},
+      {"x": 650, "y": 1750, "w": 140, "h": 140},
+      {"x": 840, "y": 1750, "w": 140, "h": 140}
+    ]
+  }
+}

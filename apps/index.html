@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MLBB Pick Advisor — Demo Offline</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0e1117;
+    --panel: #171c26;
+    --line: #2a3343;
+    --text: #e7edf7;
+    --muted: #9aa8bd;
+    --accent: #59d0a6;
+    --warn: #f0a35e;
+    --priority: #ffd166;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header {
+    padding: 20px 24px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 24px 48px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .panel h2 { margin: 0 0 12px; font-size: 16px; }
+  .row { display: flex; gap: 8px; }
+  input {
+    flex: 1; min-width: 0;
+    background: #0e131b; color: var(--text);
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 9px 11px; font: inherit;
+  }
+  input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  button {
+    background: #243044; color: var(--text);
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 9px 13px; cursor: pointer; font: inherit;
+  }
+  button:hover { border-color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; min-height: 30px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #1f2a3b; border: 1px solid #34435c;
+    border-radius: 999px; padding: 4px 9px 4px 11px;
+  }
+  .chip.enemy { background: #3a2226; border-color: #6b3a40; }
+  .chip button {
+    background: none; border: none; padding: 0 2px;
+    color: var(--muted); font-size: 16px; line-height: 1;
+  }
+  .chip button:hover { color: var(--text); }
+  .toolbar { margin: 16px 0 6px; display: flex; align-items: center; gap: 12px; }
+  .toolbar .hint { color: var(--muted); font-size: 12px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px; margin: 14px 0;
+  }
+  .card h3 { margin: 0 0 10px; font-size: 17px; }
+  .card.team h3 { color: var(--accent); }
+  .card.enemy h3 { color: var(--warn); }
+  .tagline { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+  .list { display: grid; gap: 8px; }
+  .item {
+    display: grid; grid-template-columns: 120px 1fr auto;
+    gap: 10px; align-items: start;
+    background: #111823; border: 1px solid #263144;
+    border-radius: 9px; padding: 9px 11px;
+  }
+  @media (max-width: 620px) { .item { grid-template-columns: 1fr; } }
+  .hero { font-weight: 650; }
+  .why { color: var(--muted); font-size: 12.5px; }
+  .badge {
+    font-size: 11px; border-radius: 6px; padding: 2px 7px;
+    border: 1px solid var(--line); color: var(--muted); white-space: nowrap;
+  }
+  .badge.s { color: #7ee2b8; border-color: #32664f; }
+  .badge.a { color: #9fd0ff; border-color: #34567a; }
+  .badge.b { color: #ffe1a8; border-color: #6d5a34; }
+  .badge.c, .badge.d { color: #ffb4b4; border-color: #6d3434; }
+  .badge.priority { color: #1c1604; background: var(--priority); border-color: var(--priority); font-weight: 700; }
+  .section-title { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin: 14px 0 6px; }
+  #out:empty::after {
+    content: "Tambahkan hero di atas untuk melihat rekomendasi.";
+    color: var(--muted); display: block; padding: 30px 0; text-align: center;
+  }
+  footer { color: var(--muted); font-size: 12px; padding: 8px 24px 26px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>MLBB Pick Advisor</h1>
+  <div class="sub">Demo offline — rekomendasi sinergi &amp; counter dari data hero. Belum membaca layar HP.</div>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+    <section class="panel">
+      <h2>🟢 Tim kamu</h2>
+      <div class="row">
+        <input id="teamInput" list="heroList" placeholder="Cari hero, mis. Nana" autocomplete="off">
+        <button id="addTeam">Tambah</button>
+      </div>
+      <div id="teamChips" class="chips"></div>
+    </section>
+    <section class="panel">
+      <h2>🔴 Musuh</h2>
+      <div class="row">
+        <input id="enemyInput" list="heroList" placeholder="Cari hero, mis. Zilong" autocomplete="off">
+        <button id="addEnemy">Tambah</button>
+      </div>
+      <div id="enemyChips" class="chips"></div>
+    </section>
+  </div>
+
+  <div class="toolbar">
+    <button id="reset">Reset</button>
+    <span class="hint">Tekan Enter atau klik Tambah. Data: <span id="date"></span>.</span>
+  </div>
+
+  <div id="out"></div>
+</div>
+
+<datalist id="heroList"></datalist>
+
+<script src="picks.js"></script>
+<script>
+(function () {
+  const DATA = window.MLBB_PICKS;
+  if (!DATA) { document.getElementById('out').textContent = 'picks.js tidak ditemukan.'; return; }
+
+  const heroes = Object.values(DATA.heroes).sort((a, b) => a.name.localeCompare(b.name));
+  const byName = new Map(heroes.map(h => [h.name.toLowerCase(), h]));
+  const byId = DATA.heroes;
+
+  const state = { team: [], enemy: [] };
+  const el = {
+    teamInput: document.getElementById('teamInput'),
+    enemyInput: document.getElementById('enemyInput'),
+    teamChips: document.getElementById('teamChips'),
+    enemyChips: document.getElementById('enemyChips'),
+    out: document.getElementById('out'),
+    list: document.getElementById('heroList'),
+    date: document.getElementById('date')
+  };
+  el.date.textContent = DATA.meta.data_date;
+  for (const hero of heroes) {
+    const option = document.createElement('option');
+    option.value = hero.name;
+    el.list.appendChild(option);
+  }
+
+  function add(side, raw) {
+    const name = (raw || '').trim().toLowerCase();
+    const hero = byName.get(name);
+    if (!hero || state[side].some(h => h.id === hero.id)) return;
+    state[side].push(hero);
+    el[side + 'Input'].value = '';
+    render();
+  }
+
+  function remove(side, id) {
+    state[side] = state[side].filter(h => h.id !== id);
+    render();
+  }
+
+  for (const side of ['team', 'enemy']) {
+    document.getElementById('add' + side[0].toUpperCase() + side.slice(1)).addEventListener('click', () => add(side, el[side + 'Input'].value));
+    el[side + 'Input'].addEventListener('keydown', e => { if (e.key === 'Enter') add(side, e.target.value); });
+  }
+  document.getElementById('reset').addEventListener('click', () => {
+    state.team = []; state.enemy = []; render();
+  });
+
+  function chips(side) {
+    const host = el[side + 'Chips'];
+    host.innerHTML = '';
+    for (const hero of state[side]) {
+      const chip = document.createElement('span');
+      chip.className = 'chip' + (side === 'enemy' ? ' enemy' : '');
+      chip.textContent = hero.name;
+      const close = document.createElement('button');
+      close.textContent = '×';
+      close.title = 'Hapus';
+      close.addEventListener('click', () => remove(side, hero.id));
+      chip.appendChild(close);
+      host.appendChild(chip);
+    }
+  }
+
+  function badge(hero) {
+    const span = document.createElement('span');
+    span.className = 'badge ' + (hero.meta || '').toLowerCase();
+    span.textContent = 'Meta ' + hero.meta;
+    return span;
+  }
+
+  function itemCard(entry, priorityIds) {
+    const row = document.createElement('div');
+    row.className = 'item';
+    const name = document.createElement('div');
+    name.className = 'hero';
+    name.textContent = entry.name;
+    const why = document.createElement('div');
+    why.className = 'why';
+    why.textContent = entry.reason || '—';
+    const badges = document.createElement('div');
+    badges.appendChild(badge(entry));
+    if (priorityIds && priorityIds.has(entry.id)) {
+      const p = document.createElement('span');
+      p.className = 'badge priority';
+      p.textContent = 'Prioritas';
+      badges.appendChild(p);
+    }
+    row.append(name, why, badges);
+    return row;
+  }
+
+  function listBlock(items, priorityIds, emptyText) {
+    const wrap = document.createElement('div');
+    wrap.className = 'list';
+    if (!items.length) {
+      const note = document.createElement('div');
+      note.className = 'why';
+      note.textContent = emptyText;
+      wrap.appendChild(note);
+    } else {
+      for (const entry of items.slice(0, 6)) wrap.appendChild(itemCard(entry, priorityIds));
+    }
+    return wrap;
+  }
+
+  function render() {
+    chips('team'); chips('enemy');
+    el.out.innerHTML = '';
+    if (!state.team.length && !state.enemy.length) return;
+
+    const teamSynergyIds = new Set();
+    for (const hero of state.team) {
+      for (const entry of (byId[String(hero.id)].synergy || []).slice(0, 6)) teamSynergyIds.add(entry.id);
+    }
+
+    for (const hero of state.team) {
+      const card = document.createElement('section');
+      card.className = 'card team';
+      const h = document.createElement('h3');
+      h.textContent = '🟢 Tim: ' + hero.name + ' → sinergi';
+      const tag = document.createElement('div');
+      tag.className = 'tagline';
+      tag.textContent = hero.role + ' · ' + hero.lanes.map(l => l.toUpperCase()).join(', ');
+      card.append(h, tag, listBlock(byId[String(hero.id)].synergy, null, 'Belum ada data sinergi.'));
+      el.out.appendChild(card);
+    }
+
+    for (const hero of state.enemy) {
+      const card = document.createElement('section');
+      card.className = 'card enemy';
+      const h = document.createElement('h3');
+      h.textContent = '🔴 Musuh: ' + hero.name + ' → counter';
+      const tag = document.createElement('div');
+      tag.className = 'tagline';
+      tag.textContent = hero.role + ' · hero ini kuat melawan: ' +
+        (byId[String(hero.id)].avoid || []).slice(0, 3).map(x => x.name).join(', ');
+      card.append(h, tag);
+
+      const title = document.createElement('div');
+      title.className = 'section-title';
+      title.textContent = 'Pick ini untuk melawannya';
+      card.append(title, listBlock(byId[String(hero.id)].counters, teamSynergyIds, 'Belum ada data counter.'));
+
+      const avoidTitle = document.createElement('div');
+      avoidTitle.className = 'section-title';
+      avoidTitle.textContent = 'Hindari (dia kuat vs ini)';
+      card.append(avoidTitle, listBlock(byId[String(hero.id)].avoid, null, '—'));
+      el.out.appendChild(card);
+    }
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
