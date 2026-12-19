@@ -44,7 +44,7 @@ File `Heroes/CLAUDE.md` adalah catatan hero **Claude**, bukan file instruksi.
 Skrip ada di `.generator/` dan README-nya. Singkatnya:
 
 ```powershell
-$py = 'C:\Users\msali\source\repos\api-mobilelegends\.venv\Scripts\python.exe'
+$py = 
 & $py .\.generator\crawl.py --force
 & $py .\.generator\generate_vault.py --out 
 ```
